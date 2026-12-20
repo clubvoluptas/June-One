@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Updates | June One</title>
+<meta name="description" content="Sign up to receive text messages from June One, LLC about your inquiry or event.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header solid">
+  <div class="nav">
+    <a class="wordmark" href="index.html">June One</a>
+    <ul>
+      <li><a class="link" href="events.html">Events</a></li>
+      <li><a class="link" href="floral.html">Floral</a></li>
+      <li><a class="link" href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap page-head" style="max-width:620px">
+  <h1>Text updates</h1>
+  <p>Get confirmations, reminders and event updates from June One by text.</p>
+</div>
+
+<div class="optin">
+  <form id="optin" novalidate>
+    <label class="f">Full name
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label class="f">Mobile number
+      <input type="tel" name="phone" autocomplete="tel" placeholder="(555) 555-5555" required>
+    </label>
+    <label class="f">Email (optional)
+      <input type="email" name="email" autocomplete="email">
+    </label>
+
+    <label class="consent">
+      <input type="checkbox" name="sms_consent" value="yes">
+      <span>I agree to receive text messages from June One, LLC about my inquiry or event, including confirmations, reminders and updates. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out at any time. Consent is not a condition of purchase. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html#sms">Terms of Service</a>.</span>
+    </label>
+
+    <button type="submit">Sign up</button>
+    <p class="note" id="note"></p>
+    <p class="fine">June One, LLC does not sell or share your mobile number or text messaging consent with third parties or affiliates for marketing or promotional purposes. <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a></p>
+  </form>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 June One, LLC</span>
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="text-updates.html">Text updates</a>
+      <a href="mailto:robert@juneonellc.com">robert@juneonellc.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.getElementById('optin').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target, note = document.getElementById('note');
+  var name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
+  note.style.display = 'block';
+  if (!name || phone.replace(/\D/g, '').length < 10) { note.textContent = 'Please enter your name and a 10-digit mobile number.'; return; }
+  if (!f.sms_consent.checked) { note.textContent = 'Please check the consent box to sign up for text messages.'; return; }
+  var body = 'Text updates sign-up\n\nName: ' + name + '\nMobile: ' + phone + '\nEmail: ' + (email || 'n/a') +
+    '\nSMS consent: Yes, checked on juneonellc.com/text-updates\nTime: ' + new Date().toString();
+  window.location.href = 'mailto:robert@juneonellc.com?subject=' + encodeURIComponent('Text updates sign-up') + '&body=' + encodeURIComponent(body);
+  note.textContent = 'Thanks. Your email app will open with your sign-up details. Send it to finish.';
+});
+</script>
+</body>
+</html>

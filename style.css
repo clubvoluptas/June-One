@@ -128,3 +128,32 @@ footer nav{display:flex;gap:26px}
   .steps{grid-template-columns:1fr}
   .site-header:not(.solid) + .hero{min-height:88vh}
 }
+
+/* legal + forms */
+.page-head{padding-top:90px;padding-bottom:30px}
+.page-head h1{font-size:clamp(36px,4.4vw,56px)}
+.page-head p{color:var(--soft);margin-top:12px}
+.legal{max-width:780px;margin:0 auto;padding:20px 32px 110px}
+.legal h2{font-size:27px;margin:48px 0 14px}
+.legal h3{font-family:var(--sans);font-weight:600;font-size:16px;margin:26px 0 8px}
+.legal p,.legal li{color:#3c3731}
+.legal p+p{margin-top:14px}
+.legal ul{margin:12px 0 0 20px}
+.legal li{margin-top:8px}
+.legal a{text-decoration:underline;text-underline-offset:3px}
+.callout{background:var(--stone);padding:24px 28px;margin-top:20px;border-left:2px solid var(--brass)}
+.optin{max-width:620px;margin:0 auto;padding:10px 32px 110px}
+.optin form{margin-top:34px;display:grid;gap:20px}
+.optin label.f{display:grid;gap:8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.optin input[type=text],.optin input[type=tel],.optin input[type=email]{font:inherit;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink);background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:0}
+.optin input:focus{outline:1px solid var(--ink);outline-offset:0}
+.consent{display:grid;grid-template-columns:22px 1fr;gap:14px;align-items:start;font-size:15px;line-height:1.6;color:#3c3731;background:var(--stone);padding:20px}
+.consent input{width:18px;height:18px;margin-top:4px;accent-color:var(--ink)}
+.consent a{text-decoration:underline;text-underline-offset:3px}
+.optin button{justify-self:start;font:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:15px 34px;background:var(--ink);color:var(--paper);border:0;cursor:pointer}
+.optin button:hover{background:#000}
+.fine{font-size:14px;color:var(--soft)}
+.fine a{text-decoration:underline;text-underline-offset:3px}
+.note{display:none;padding:16px 20px;background:var(--stone);border-left:2px solid var(--green)}
+footer .legal-links{display:flex;gap:22px}
+@media (max-width:560px){.legal,.optin{padding-left:20px;padding-right:20px}.page-head{padding-top:60px}}
