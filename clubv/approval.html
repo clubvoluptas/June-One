@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Voluptas · A Note from Jenn</title>
+<link rel="icon" type="image/png" href="https://clubvoluptas.com/images/Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Calendly popup CSS -->
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+
+<style>
+  /* Matches clubvoluptas.com: warm paper, sand bands, Cormorant Garamond with italic second lines,
+     small tracked Lato labels in gold, square ink buttons, the VOLUPTAS wordmark. */
+  :root {
+    --paper:  #f6f2eb;
+    --sand:   #ece5da;
+    --ink:    #241c17;
+    --muted:  #6a5c4f;
+    --gold:   #a6834f;
+    --line:   rgba(36,28,23,0.14);
+    --serif:  'Cormorant Garamond', Cormorant, Garamond, 'Times New Roman', serif;
+    --sans:   Lato, 'Helvetica Neue', Arial, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 20px; line-height: 1.7; overflow-x: hidden; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  em { font-style: italic; color: var(--muted); }
+
+  .page { max-width: 680px; margin: 0 auto; padding: 0 max(24px, env(safe-area-inset-right, 0px)) 80px max(24px, env(safe-area-inset-left, 0px)); }
+
+  .label { font-family: var(--sans); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); }
+  .wordmark { font-family: var(--serif); font-weight: 500; font-size: 20px; letter-spacing: 0.42em; padding-left: 0.42em; color: var(--ink); }
+
+  /* Header */
+  .header { padding: 64px 0 48px; text-align: center; border-bottom: 1px solid var(--line); margin-bottom: 52px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .header h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+  .header h1 em { display: block; }
+
+  /* Video */
+  .video-section { margin-bottom: 44px; }
+  .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+  @media (max-width: 520px) { .video-wrap { aspect-ratio: 9 / 16; } }
+  .video-wrap video, .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: none; }
+  .video-caption { margin-top: 14px; text-align: center; font-family: var(--sans); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+
+  /* Buttons */
+  .btn { font-family: var(--sans); font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--paper); background: var(--ink); border: 0; border-radius: 0; padding: 19px 38px; cursor: pointer; transition: background 0.2s; }
+  .btn:hover { background: #3a2e26; }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .cta-top { text-align: center; margin-bottom: 56px; }
+  .cta-top .hint { margin-top: 16px; font-size: 17px; color: var(--muted); font-style: italic; }
+
+  /* Letter */
+  .letter { margin-bottom: 52px; padding-bottom: 52px; border-bottom: 1px solid var(--line); }
+  .letter p { font-size: 21px; line-height: 1.75; color: var(--ink); margin-bottom: 22px; }
+  .letter p:last-of-type { margin-bottom: 0; }
+  .letter .sig { margin-top: 36px; font-style: italic; font-size: 26px; color: var(--ink); line-height: 1.3; }
+  .letter .sig .role { display: block; margin-top: 6px; font-style: normal; }
+
+  /* Reservation note */
+  .reservation-note { background: var(--sand); padding: 34px 36px; margin-bottom: 56px; }
+  .reservation-note .rn-label { margin-bottom: 16px; }
+  .reservation-note p { font-size: 19px; line-height: 1.75; color: var(--ink); margin-bottom: 14px; }
+  .reservation-note p:last-child { margin-bottom: 0; }
+
+  /* Calendly */
+  .calendly-section { margin-bottom: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .calendly-section h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 5.5vw, 44px); line-height: 1.1; color: var(--ink); margin-bottom: 14px; text-wrap: balance; }
+  .calendly-section h2 em { display: block; }
+
+  /* Footer */
+  .footer { margin-top: 64px; padding-top: 30px; border-top: 1px solid var(--line); text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .footer p { font-size: 16px; color: var(--muted); font-style: italic; }
+  .sel { user-select: all; color: var(--ink); font-style: normal; }
+
+  /* Fade in */
+  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity 0.85s ease, transform 0.85s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .fade-up { opacity: 1; transform: none; transition: none; } }
+
+  /* What waits inside */
+  .inside { margin-bottom: 56px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .scenes { list-style: none; width: 100%; }
+  .scenes li { font-size: clamp(24px, 4vw, 30px); line-height: 1.3; font-weight: 300; padding: 18px 0; border-top: 1px solid var(--line); text-wrap: balance; }
+  .scenes li:last-child { border-bottom: 1px solid var(--line); }
+
+  /* Whispers */
+  .whispers { margin-bottom: 64px; display: flex; flex-direction: column; gap: 26px; }
+  .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+  .w { margin: 0; border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .w q { quotes: none; font-style: italic; font-size: 22px; line-height: 1.35; color: var(--ink); }
+  .w .label { color: var(--muted); letter-spacing: 0.2em; font-size: 10px; }
+  @media (max-width: 560px) { .wgrid { grid-template-columns: 1fr; } }
+
+  /* Gate */
+  #gate { position: fixed; inset: 0; background: var(--paper); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; text-align: center; transition: opacity 0.8s ease; }
+  #gate .wordmark { font-size: 22px; margin-bottom: 44px; }
+  #gate .gate-label { margin-bottom: 18px; }
+  #gate input[type="password"] { background: transparent; border: none; border-bottom: 1px solid var(--gold); border-radius: 0; color: var(--ink); font-family: var(--serif); font-size: 22px; letter-spacing: 0.12em; text-align: center; width: min(280px, 100%); padding: 12px 0; outline: none; transition: border-color 0.3s; }
+  #gate input[type="password"]:focus { border-bottom-color: var(--ink); }
+  #gate input[type="password"]::placeholder { color: #a99a86; font-size: 14px; letter-spacing: 0.3em; }
+  #gate .gate-error { margin-top: 20px; font-size: 17px; color: #7A1A1A; font-style: italic; opacity: 0; transition: opacity 0.3s; }
+  #gate .gate-error.visible { opacity: 1; }
+
+  #content { display: none; opacity: 0; transition: opacity 1.2s ease; }
+  #content.visible { display: block; opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ── GATE ── -->
+<div id="gate">
+  <span class="wordmark">VOLUPTAS</span>
+  <div class="gate-label label">Enter the Key</div>
+  <input type="password" id="gateInput" placeholder="&middot; &middot; &middot; &middot; &middot; &middot; &middot; &middot; &middot;" autocomplete="off">
+  <div class="gate-error" id="gateError">This key does not fit this door.</div>
+</div>
+
+<!-- ── MAIN CONTENT ── -->
+<div id="content">
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <header class="header fade-up">
+
+    <span class="wordmark">VOLUPTAS</span>
+    <div class="label">Private Correspondence</div>
+    <h1>A personal note <em>from Jenn.</em></h1>
+  </header>
+
+  <!-- ── VIDEO ── -->
+  <section class="video-section fade-up">
+    <div class="video-wrap" id="videoWrap">
+
+      <!--
+        ════════════════════════════════════════════════
+        VIDEO INSTRUCTIONS:
+
+        OPTION A: Self-hosted (recommended):
+        Upload your .mp4 to Vercel static assets or
+        Cloudflare R2, then replace the src below.
+
+        <video autoplay muted playsinline>
+          <source src="https://YOUR-CDN.com/jenn-intro.mp4" type="video/mp4">
+        </video>
+
+        OPTION B: YouTube embed (no self-hosted file):
+        The fallback below loads automatically.
+        Replace VIDEO_ID with your YouTube video ID.
+
+        OPTION C: Cloudflare Stream:
+        <iframe src="https://iframe.cloudflarestream.com/YOUR_VIDEO_ID"
+          allow="autoplay; fullscreen" allowfullscreen></iframe>
+        ════════════════════════════════════════════════
+      -->
+
+      <video autoplay muted playsinline controls>
+        <source src="https://pub-f9c88eb7721241f3bdd181191afc6ac3.r2.dev/jenn-intro.mp4.mp4" type="video/mp4">
+      </video>
+
+    </div>
+    <p class="video-caption">Jenn · Founder, Voluptas</p>
+  </section>
+
+  <!-- ── CTA TOP ── -->
+  <div class="fade-up cta-top">
+    <button
+      onclick="Calendly.initPopupWidget({url:'https://calendly.com/robert-clubvoluptas/alignment-call?background_color=f6f2eb&text_color=241c17&primary_color=8b1e3f'});return false;" class="btn">Reserve Your Conversation</button>
+    <p class="hint">Or keep reading to learn more</p>
+  </div>
+  <section class="letter fade-up">
+    <p>I read through what you shared with us, and you feel like our people.</p>
+    <p>It was the why behind your curiosity that told me.</p>
+    <p>The couples who belong here want more of each other, in a room that makes that possible. They made a decision somewhere along the way that good wasn't enough. That the heat their marriage is capable of deserves to be honored now, in the best years of their life together.</p>
+    <p>That's who fills this Society. Devoted. Deeply married. Hungry for something most couples never admit to wanting, let alone pursue together.</p>
+    <p>This call is simply us meeting. I'll walk you through how the evenings work, what the Society looks like between gatherings, and how couples move through the room entirely on their own terms. You ask everything. We decide honestly together whether this is the right fit.</p>
+    <p>Thirty minutes. Both of you, together.</p>
+    <div class="sig">Jenn<span class="role label">Founder, Voluptas</span></div>
+  </section>
+
+  <!-- ── WHAT WAITS INSIDE ── -->
+  <section class="inside fade-up" aria-label="What waits inside">
+    <div class="label">What waits inside</div>
+    <ul class="scenes">
+      <li>Candlelight on bare shoulders.</li>
+      <li><em>A glance across the room that says later.</em></li>
+      <li>New friends who understand the two of you, unlike anyone else in your life.</li>
+    </ul>
+  </section>
+
+  <!-- ── RESERVATION NOTE ── -->
+  <section class="reservation-note fade-up">
+    <div class="rn-label label">After We Speak</div>
+    <p>If we're aligned, a <em>two hundred fifty dollar reservation</em> holds your place and, if aligned, opens your first three days inside the Society, where it lives between gatherings. Event dates, invitations, and member connection exist only inside. None of it is ever posted publicly.</p>
+    <p>Membership continues monthly or annually, only as long as it feels right.</p>
+    <p>If after we speak this isn't the fit, your reservation comes back to you in full. No friction. No awkward follow-up.</p>
+    <p>But if it is the fit, what follows will be something you talk about in the hotel room that night, again over coffee the next morning, and again six months from now when you're already planning the next one.</p>
+  </section>
+
+  <!-- ── WHISPERS FROM INSIDE ── -->
+  <section class="whispers fade-up" aria-label="Whispers from inside">
+    <div class="label">Whispers from inside</div>
+    <div class="wgrid">
+      <figure class="w"><q>If you have YET to do an event with V, I would ask you&hellip; what are you waiting for?</q><figcaption class="label">A + B</figcaption></figure>
+      <figure class="w"><q>Sexy, playful, respectful, and just a little dangerous in the best way.</q><figcaption class="label">A + T</figcaption></figure>
+      <figure class="w"><q>You two have created a society that has allowed us to reach a heightened level in our marriage that we never knew could exist.</q><figcaption class="label">S + C</figcaption></figure>
+      <figure class="w"><q>We have never experienced this much warmth and love anywhere else.</q><figcaption class="label">D + O</figcaption></figure>
+      <figure class="w"><q>To say you'll be changed after attending a Voluptas event is an understatement.</q><figcaption class="label">J &middot; The Feminine</figcaption></figure>
+      <figure class="w"><q>I can't remember a time when I felt so open, honest, and comfortable.</q><figcaption class="label">E &middot; The Feminine</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ── CALENDLY ── -->
+  <section class="calendly-section fade-up">
+    <div class="label">Reserve Your Conversation</div>
+    <h2>Choose a time <em>that works for you.</em></h2>
+
+    <div style="text-align:center;">
+      <button
+        onclick="Calendly.initPopupWidget({url:'https://calendly.com/robert-clubvoluptas/alignment-call?background_color=f6f2eb&text_color=241c17&primary_color=8b1e3f'});return false;" class="btn">Reserve Your Conversation</button>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <span class="wordmark" style="font-size:15px">VOLUPTAS</span>
+    <p>Private · Invitation Only · This page is not publicly indexed</p>
+    <p>Questions? Reply to Jenn directly, or write to <span class="sel">jenn@clubvoluptas.com</span>.</p>
+  </footer>
+
+</div>
+</div>
+
+<!-- Calendly widget JS -->
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+
+<script>
+// ── PASSWORD GATE ──
+(function() {
+  var WORD = 'Devotion';
+  var input = document.getElementById('gateInput');
+  var error = document.getElementById('gateError');
+  var gate  = document.getElementById('gate');
+  var content = document.getElementById('content');
+
+  function tryEnter() {
+    if (input.value.trim().toLowerCase() === WORD.toLowerCase()) {
+      gate.style.opacity = '0';
+      setTimeout(function() {
+        gate.style.display = 'none';
+        content.style.display = 'block';
+        setTimeout(function() { content.classList.add('visible'); initFades(); }, 50);
+      }, 800);
+    } else {
+      error.classList.add('visible');
+      input.value = '';
+      input.style.borderBottomColor = '#8a2020';
+      setTimeout(function() {
+        input.style.borderBottomColor = 'var(--gold)';
+        error.classList.remove('visible');
+      }, 2000);
+    }
+  }
+
+  input.addEventListener('keydown', function(e) { if (e.key === 'Enter') tryEnter(); });
+  input.addEventListener('input', function() {
+    if (this.value.trim().toLowerCase() === WORD.toLowerCase()) tryEnter();
+  });
+})();
+// ── FADE-IN ON SCROLL ──
+function initFades() {
+  var els = document.querySelectorAll('.fade-up');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function(el, i) {
+      el.style.transitionDelay = (i * 0.08) + 's';
+      io.observe(el);
+    });
+  } else {
+    // Fallback: show all immediately
+    els.forEach(function(el) { el.classList.add('visible'); });
+  }
+};
+
+// ── AUTO-DETECT VIDEO ──
+// If no <video> or <iframe> is inside #videoWrap, placeholder stays visible.
+// Once you add your video tag, placeholder hides automatically.
+(function() {
+  var wrap = document.getElementById('videoWrap');
+  var placeholder = document.getElementById('videoPlaceholder');
+  if (!placeholder) return;
+  var hasMedia = wrap.querySelector('video, iframe');
+  if (hasMedia) {
+    placeholder.style.display = 'none';
+  }
+})();
+</script>
+
+</body>
+</html>
